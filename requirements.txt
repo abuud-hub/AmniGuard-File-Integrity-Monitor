@@ -1,0 +1,27 @@
+# AmniGuard — Runtime dependencies
+# Install with:  pip install -r requirements.txt
+#
+# Python >= 3.10 is recommended (Tk 8.6 ships with the official Windows
+# installer; AmniGuard relies on Tk 8.6+ PNG support for the logo).
+
+# Filesystem event observer
+watchdog>=3.0.0
+
+# Process attribution (open files, cmdline, owner)
+psutil>=5.9.0
+
+# Image / EXIF metadata extraction
+Pillow>=10.0.0
+
+# Charts on the Timeline tab
+matplotlib>=3.7.0
+
+# PDF report generation
+reportlab>=4.0.0
+
+# Windows-only — owner / SID lookup. Skipped silently on macOS/Linux.
+pywin32>=306; platform_system == "Windows"
+
+# ── Build-time only (safe to leave installed at runtime) ───────────────
+# Used by build_exe.bat to package a standalone .exe.
+pyinstaller>=6.0.0
